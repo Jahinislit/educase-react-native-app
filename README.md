@@ -1,79 +1,171 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# 📱 Educase React Native Assignment
 
-# Getting Started
+A simple, production-like mobile application built using **React Native CLI + TypeScript** that demonstrates real-world app architecture, state management, and performance handling.
 
->**Note**: Make sure you have completed the [React Native - Environment Setup](https://reactnative.dev/docs/environment-setup) instructions till "Creating a new application" step, before proceeding.
+---
 
-## Step 1: Start the Metro Server
+## 🚀 Features
 
-First, you will need to start **Metro**, the JavaScript _bundler_ that ships _with_ React Native.
+* 📄 **Post Listing Screen**
 
-To start Metro, run the following command from the _root_ of your React Native project:
+  * Fetches data from a public API (JSONPlaceholder)
+  * Displays a large list using `FlatList`
 
-```bash
-# using npm
-npm start
+* 🔍 **Search Functionality**
 
-# OR using Yarn
-yarn start
+  * Debounced search for performance
+  * Instant filtering of list items
+
+* 🔄 **Infinite Scrolling**
+
+  * Pagination using API
+  * Loads more data as user scrolls
+
+* 📑 **Detail Screen**
+
+  * Navigate to post details
+  * Data fetched from Redux store (no prop drilling)
+
+* 🧠 **State Management**
+
+  * Implemented using Redux Toolkit
+  * Async data fetching with `createAsyncThunk`
+
+* 💾 **Persistence**
+
+  * App state stored using AsyncStorage
+  * Restores data after app restart
+
+* 🔁 **App Lifecycle Handling**
+
+  * Saves state when app goes to background
+  * Restores state on reopen
+
+* ⚠️ **Error & Empty States**
+
+  * Loading indicator
+  * Retry mechanism
+  * Empty search handling
+
+* ⚡ **Performance Optimizations**
+
+  * FlatList optimizations (`windowSize`, batching)
+  * Memoization (`useMemo`, `useCallback`)
+  * Debounced search
+
+---
+
+## 🛠 Tech Stack
+
+* React Native CLI
+* TypeScript
+* Redux Toolkit
+* React Navigation (Native Stack)
+* AsyncStorage
+
+---
+
+## 📁 Project Structure
+
+```
+src/
+ ├── api/            # API calls
+ ├── components/     # Reusable UI components
+ ├── hooks/          # Custom hooks (debounce)
+ ├── navigation/     # Navigation setup
+ ├── screens/        # App screens
+ ├── store/          # Redux store & slices
+ ├── types/          # TypeScript types
+ └── utils/          # Utilities (storage)
 ```
 
-## Step 2: Start your Application
+---
 
-Let Metro Bundler run in its _own_ terminal. Open a _new_ terminal from the _root_ of your React Native project. Run the following command to start your _Android_ or _iOS_ app:
+## ⚙️ Setup & Run
 
-### For Android
-
-```bash
-# using npm
-npm run android
-
-# OR using Yarn
-yarn android
-```
-
-### For iOS
+### 1. Install dependencies
 
 ```bash
-# using npm
-npm run ios
-
-# OR using Yarn
-yarn ios
+npm install
 ```
 
-If everything is set up _correctly_, you should see your new app running in your _Android Emulator_ or _iOS Simulator_ shortly provided you have set up your emulator/simulator correctly.
+---
 
-This is one way to run your app — you can also run it directly from within Android Studio and Xcode respectively.
+### 2. Start Metro
 
-## Step 3: Modifying your App
+```bash
+npx react-native start
+```
 
-Now that you have successfully run the app, let's modify it.
+---
 
-1. Open `App.tsx` in your text editor of choice and edit some lines.
-2. For **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Developer Menu** (<kbd>Ctrl</kbd> + <kbd>M</kbd> (on Window and Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (on macOS)) to see your changes!
+### 3. Run Android app
 
-   For **iOS**: Hit <kbd>Cmd ⌘</kbd> + <kbd>R</kbd> in your iOS Simulator to reload the app and see your changes!
+```bash
+npx react-native run-android
+```
 
-## Congratulations! :tada:
+> ⚠️ Make sure Android emulator is running or device is connected
 
-You've successfully run and modified your React Native App. :partying_face:
+---
 
-### Now what?
+## 🧪 What to Test
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [Introduction to React Native](https://reactnative.dev/docs/getting-started).
+* App loads initial list
+* Infinite scrolling works
+* Search filters correctly
+* Navigation to detail screen works
+* Data persists after app restart
+* App handles background → resume correctly
+* Error state works (disable internet and retry)
 
-# Troubleshooting
+---
 
-If you can't get this to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+## 🧠 Key Technical Decisions
 
-# Learn More
+### 1. Redux Toolkit
 
-To learn more about React Native, take a look at the following resources:
+Used for predictable state management and better handling of async API calls using `createAsyncThunk`.
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+### 2. Debounced Search
+
+Prevents unnecessary filtering operations and improves performance for large lists.
+
+### 3. ID-based Navigation
+
+Instead of passing full objects, only `id` is passed and data is fetched from the store → scalable and clean.
+
+### 4. Persistence Strategy
+
+Entire Redux state is saved and restored using AsyncStorage to simulate real-world offline capability.
+
+### 5. FlatList Optimization
+
+Used batching, windowing, and memoization to ensure smooth scrolling performance.
+
+---
+
+## 🔧 Improvements (With More Time)
+
+* Add offline caching with API sync
+* Implement favorites/bookmark feature
+* Add unit & integration tests
+* Improve UI/UX (animations, better styling)
+* Handle network status (online/offline detection)
+* Normalize Redux state for scalability
+
+---
+
+## 📌 Notes
+
+* No third-party UI libraries used (as per requirement)
+* Focus was on **clean architecture, performance, and real-world handling**
+* UI kept minimal intentionally
+
+---
+
+## 👨‍💻 Author
+
+Developed as part of a React Native technical assignment.
+
+---
